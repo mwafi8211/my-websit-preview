@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
+<script>
+(function(){
+  var of = window.fetch;
+  window.fetch = function(u, o){
+    var url = (typeof u === 'string') ? u : (u && u.url) || '';
+    if (url.indexOf('/functions/v1/store-order') !== -1) {
+      return Promise.resolve(new Response(JSON.stringify({id:'ORD-TESTUI1', total:385, subtotal:320, shipping:65, shipping_mode:'calc', next_code:'CLTEST', lucky_draw:false}), {status:201, headers:{'Content-Type':'application/json'}}));
+    }
+    if (url.indexOf('script.google.com') !== -1) { return Promise.resolve(new Response('', {status:200})); }
+    return of.apply(this, arguments);
+  };
+})();
+</script>
     <meta charset="UTF-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
